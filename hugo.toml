@@ -1,0 +1,18 @@
+baseURL = "https://berkshireskiespress.com"
+languageCode = "en-us"
+title = "Berkshire Skies Press"
+
+[[menu.main]]
+  name = "Books"
+  url = "/books/"
+  weight = 10
+
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 20
+
+[[menu.main]]
+  name = "Contact"
+  url = "/contact/"
+  weight = 30

@@ -1,0 +1,59 @@
+<svg xmlns="http://w3.org" viewBox="0 0 600 720" width="600" height="720">
+  <!-- Background (Optional: Remove or comment out this <rect> for a transparent background) -->
+  <rect width="600" height="720" fill="#0A1324" />
+
+  <!-- Logo Group in Warm Amber-Gold (#E5B35A) -->
+  <g stroke="#E5B35A" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Mountain Ridge & Horizon Base -->
+    <path d="M 85 455 Q 160 445 215 395" stroke-width="5.5" />
+    <path d="M 385 395 Q 440 445 515 455" stroke-width="5.5" />
+    <path d="M 345 385 Q 368 378 385 395" stroke-width="5.5" />
+    <line x1="85" y1="455" x2="515" y2="455" stroke-width="5.5" />
+
+    <!-- Greylock Tower Base Stepped Plinth -->
+    <rect x="235" y="432" width="130" height="23" fill="#0A1324" stroke-width="5.5" />
+    <line x1="292" y1="432" x2="292" y2="455" stroke-width="5.5" />
+    <line x1="308" y1="432" x2="308" y2="455" stroke-width="5.5" />
+    <rect x="247" y="415" width="106" height="17" fill="#0A1324" stroke-width="5.5" />
+
+    <!-- Main Tapered Shaft -->
+    <path d="M 255 415 L 266 250 L 334 250 L 345 415 Z" fill="#0A1324" stroke-width="5.5" />
+
+    <!-- Vertical Slit Windows on Shaft -->
+    <line x1="300" y1="300" x2="300" y2="322" stroke-width="5.5" />
+    <line x1="300" y1="358" x2="300" y2="380" stroke-width="5.5" />
+
+    <!-- Upper Gallery / Observation Tier -->
+    <rect x="260" y="212" width="80" height="38" fill="#0A1324" stroke-width="5.5" />
+    <line x1="283" y1="221" x2="283" y2="241" stroke-width="5" />
+    <line x1="300" y1="221" x2="300" y2="241" stroke-width="5" />
+    <line x1="317" y1="221" x2="317" y2="241" stroke-width="5" />
+
+    <!-- Parapet / Battlement Crown -->
+    <rect x="255" y="196" width="90" height="16" fill="#0A1324" stroke-width="5.5" />
+    <line x1="270" y1="196" x2="270" y2="212" stroke-width="4.5" />
+    <line x1="285" y1="196" x2="285" y2="212" stroke-width="4.5" />
+    <line x1="300" y1="196" x2="300" y2="212" stroke-width="4.5" />
+    <line x1="315" y1="196" x2="315" y2="212" stroke-width="4.5" />
+    <line x1="330" y1="196" x2="330" y2="212" stroke-width="4.5" />
+
+    <!-- Lantern / Beacon Glass Chamber -->
+    <rect x="275" y="160" width="50" height="36" fill="#0A1324" stroke-width="5" />
+    <line x1="288" y1="160" x2="288" y2="196" stroke-width="4" />
+    <line x1="312" y1="160" x2="312" y2="196" stroke-width="4" />
+    <path d="M 288 188 L 312 168" stroke-width="3.5" />
+
+    <!-- Beacon Dome & Finial -->
+    <path d="M 275 160 A 25 22 0 0 1 325 160 Z" fill="#0A1324" stroke-width="5" />
+    <circle cx="300" cy="133" r="5" fill="#0A1324" stroke-width="4.5" />
+  </g>
+
+  <!-- 4-Point Beacon Star -->
+  <path d="M 352 75 Q 352 110 387 110 Q 352 110 352 145 Q 352 110 317 110 Q 352 110 352 75 Z" fill="#E5B35A" />
+
+  <!-- Typography -->
+  <text x="300" y="540" fill="#E5B35A" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" letter-spacing="3.5" text-anchor="middle">BERKSHIRE SKIES</text>
+  <text x="300" y="592" fill="#E5B35A" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="36" font-weight="400" letter-spacing="11" text-anchor="middle">PRESS</text>
+</svg>
+

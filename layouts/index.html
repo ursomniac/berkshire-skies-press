@@ -1,0 +1,56 @@
+{{ define "main" }}
+  <section class="press-prospectus">
+    <div class="prospectus-meta">
+      <span class="mono-tag">42°42′N · 73°07′W</span>
+      <span class="mono-tag">BERKSHIRE COUNTY, MA</span>
+      <span class="mono-tag">EST. 2026</span>
+    </div>
+    <div class="prospectus-body">
+      <h1>Books on how we measure, observe, and make sense of the sky.</h1>
+      <p class="lead">Berkshire Skies Press is a small, independent astronomy imprint publishing deeply practical, historically grounded guides for observers and curious readers—written without academic gatekeeping or watered-down fluff.</p>
+    </div>
+  </section>
+
+  <section class="catalog-index">
+    <div class="catalog-header">
+      <span class="mono-tag">CATALOGUE</span>
+      <span class="rule-fill"></span>
+    </div>
+
+    {{ range $idx, $book := where .Site.RegularPages "Section" "books" }}
+      <article class="monograph-entry">
+        <div class="monograph-plate">
+          {{ with $book.Resources.GetMatch $book.Params.cover }}
+            <a href="{{ $book.RelPermalink }}" class="plate-image">
+              <img src="{{ .RelPermalink }}" alt="{{ $book.Title }} cover">
+            </a>
+          {{ else }}
+            <a href="{{ $book.RelPermalink }}" class="cloth-board">
+              <div class="board-spine"></div>
+              <div class="tipped-label">
+                <span class="label-cat">BSP · 0{{ add $idx 1 }}</span>
+                <span class="label-title">{{ $book.Title }}</span>
+                <span class="label-rule"></span>
+                <span class="label-author">Bob Donahue</span>
+              </div>
+            </a>
+          {{ end }}
+        </div>
+
+        <div class="monograph-details">
+          <div class="monograph-top-meta">
+            <span class="mono-tag">CAT. NO. BSP-00{{ add $idx 1 }}</span>
+            {{ with $book.Params.status }}<span class="status-dot">{{ . }}</span>{{ end }}
+          </div>
+          <h2><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h2>
+          {{ with $book.Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+          <p class="summary">{{ $book.Summary }}</p>
+          <div class="monograph-links">
+            <a class="link-editorial" href="{{ $book.RelPermalink }}">Read Prospectus &amp; Specs &rarr;</a>
+            <a class="link-subtle" href="/contact/">Advance Review / Club Inquiry</a>
+          </div>
+        </div>
+      </article>
+    {{ end }}
+  </section>
+{{ end }}

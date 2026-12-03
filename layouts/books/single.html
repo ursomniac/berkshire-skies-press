@@ -1,0 +1,76 @@
+{{ define "main" }}
+  <article class="book-detail">
+    <div class="book-showcase">
+      <div class="book-cover-col">
+        {{ with .Resources.GetMatch .Params.cover }}
+          <div class="plate-image"><img src="{{ .RelPermalink }}" alt="{{ $.Title }} cover"></div>
+        {{ else }}
+          <div class="cloth-board">
+            <div class="board-spine"></div>
+            <div class="tipped-label">
+              <span class="label-cat">BSP · 01</span>
+              <span class="label-title">{{ .Title }}</span>
+              <span class="label-rule"></span>
+              <span class="label-author">Bob Donahue</span>
+            </div>
+          </div>
+        {{ end }}
+      </div>
+
+      <div class="book-info-col">
+        {{ with .Params.status }}<div class="status-dot">{{ . }}</div>{{ end }}
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+        {{ with .Params.pages }}<p class="spec-line">Paperback &amp; Digital · ~{{ . }} pages</p>{{ end }}
+
+        {{ with .Params.formats }}
+          <div class="editions-grid">
+            {{ range . }}
+              <div class="edition-item">
+                <div class="edition-head">
+                  <strong>{{ .type }}</strong>
+                  {{ with .price }}<span>{{ . }}</span>{{ end }}
+                </div>
+                {{ with .isbn }}<div class="isbn">ISBN {{ . }}</div>{{ end }}
+                <div class="retailer-links">
+                  {{ range .retailers }}
+                    <a class="btn-primary" href="{{ .url }}">{{ .name }}</a>
+                  {{ end }}
+                </div>
+              </div>
+            {{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </div>
+
+    <div class="book-body">
+      {{ .Content }}
+    </div>
+
+    {{ with .Params.extras }}
+      <section class="extras-section">
+        <div class="catalog-header">
+          <span class="mono-tag">MEDIA KIT &amp; RESOURCES</span>
+          <span class="rule-fill"></span>
+        </div>
+        <div class="extras-grid">
+          {{ range . }}
+            {{ $res := $.Resources.GetMatch .file }}
+            <div class="extra-row">
+              <div>
+                <strong>{{ .label }}</strong>
+                {{ with .note }}<p class="extra-note">{{ . }}</p>{{ end }}
+              </div>
+              {{ if $res }}
+                <a class="link-editorial" href="{{ $res.RelPermalink }}">Download PDF &darr;</a>
+              {{ else }}
+                <span class="mono-tag">IN PREPARATION</span>
+              {{ end }}
+            </div>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  </article>
+{{ end }}
