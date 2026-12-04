@@ -1,11 +1,11 @@
 ---
 title: "Measuring Astronomical Distances"
-subtitle: "From Parallax to the Edge of the Observable Universe"
+subtitle: "From the Backyard to the Cosmic Horizon"
 author: "Bob Donahue"
 description: "An accessible, practical tour of how astronomers measure the cosmos, from early geometric measurements of the Earth and Moon to the modern cosmic distance ladder."
 status: "Coming Spring 2027"
 publication_date: ""   # "YYYY-MM-DD" once the date is fixed
-pages: 300
+pages: 324
 pages_final: false     # true once the page count is exact
 cover: "cover.jpg"
 running: "27-001"      # year-sequence; shown as BSP-27-001
