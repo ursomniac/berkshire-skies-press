@@ -1,0 +1,24 @@
+{{- /* schema.org Book: one work, one workExample per format. Empty fields are left out. */ -}}
+{{- $p := .page -}}
+{{- $book := dict
+  "@context" "https://schema.org"
+  "@type" "Book"
+  "name" $p.Title
+  "url" $p.Permalink
+  "description" .description
+  "publisher" (dict "@type" "Organization" "name" site.Title "url" site.Home.Permalink)
+-}}
+{{- with $p.Params.author -}}{{- $book = merge $book (dict "author" (dict "@type" "Person" "name" .)) -}}{{- end -}}
+{{- with .cover -}}{{- $book = merge $book (dict "image" .) -}}{{- end -}}
+{{- $editions := slice -}}
+{{- range $p.Params.formats -}}
+  {{- if .schema_format -}}
+    {{- $e := dict "@type" "Book" "bookFormat" (printf "https://schema.org/%s" .schema_format) -}}
+    {{- with .isbn -}}{{- $e = merge $e (dict "isbn" .) -}}{{- end -}}
+    {{- with $p.Params.publication_date -}}{{- $e = merge $e (dict "datePublished" .) -}}{{- end -}}
+    {{- if $p.Params.pages_final -}}{{- $e = merge $e (dict "numberOfPages" $p.Params.pages) -}}{{- end -}}
+    {{- $editions = $editions | append $e -}}
+  {{- end -}}
+{{- end -}}
+{{- with $editions -}}{{- $book = merge $book (dict "workExample" .) -}}{{- end -}}
+<script type="application/ld+json">{{ $book | jsonify | safeJS }}</script>

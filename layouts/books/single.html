@@ -8,10 +8,10 @@
           <div class="cloth-board">
             <div class="board-spine"></div>
             <div class="tipped-label">
-              <span class="label-cat">BSP · 01</span>
+              {{ with partial "catalog-number.html" . }}<span class="label-cat">{{ . }}</span>{{ end }}
               <span class="label-title">{{ .Title }}</span>
               <span class="label-rule"></span>
-              <span class="label-author">Bob Donahue</span>
+              <span class="label-author">{{ .Params.author }}</span>
             </div>
           </div>
         {{ end }}
@@ -21,7 +21,8 @@
         {{ with .Params.status }}<div class="status-dot">{{ . }}</div>{{ end }}
         <h1>{{ .Title }}</h1>
         {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
-        {{ with .Params.pages }}<p class="spec-line">Paperback &amp; Digital · ~{{ . }} pages</p>{{ end }}
+        {{ with .Params.author }}<p class="spec-line">By {{ . }}</p>{{ end }}
+        {{ with .Params.pages }}<p class="spec-line">Paperback &amp; Digital · {{ if not $.Params.pages_final }}~{{ end }}{{ . }} pages</p>{{ end }}
 
         {{ with .Params.formats }}
           <div class="editions-grid">
@@ -32,11 +33,13 @@
                   {{ with .price }}<span>{{ . }}</span>{{ end }}
                 </div>
                 {{ with .isbn }}<div class="isbn">ISBN {{ . }}</div>{{ end }}
-                <div class="retailer-links">
-                  {{ range .retailers }}
-                    <a class="btn-primary" href="{{ .url }}">{{ .name }}</a>
-                  {{ end }}
-                </div>
+                {{ with .retailers }}
+                  <div class="retailer-links">
+                    {{ range . }}
+                      <a class="btn-primary" href="{{ .url }}">{{ .name }}</a>
+                    {{ end }}
+                  </div>
+                {{ end }}
               </div>
             {{ end }}
           </div>

@@ -1,0 +1,4 @@
+{{- /* Returns e.g. "27-001" prefixed by site.Params.catalogPrefix, or "" when a book has no running number. */ -}}
+{{- $n := "" -}}
+{{- with .Params.running -}}{{- $n = printf "%s-%s" site.Params.catalogPrefix . -}}{{- end -}}
+{{- return $n -}}

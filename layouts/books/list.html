@@ -6,16 +6,16 @@
   </header>
 
   <section class="featured-catalog">
-    {{ range .Pages }}
+    {{ range $book := .Pages }}
       <article class="book-showcase">
         <div class="book-cover-col">
           {{ with .Resources.GetMatch .Params.cover }}
-            <a href="{{ $.RelPermalink }}" class="cover-frame"><img src="{{ .RelPermalink }}" alt="{{ $.Title }} cover"></a>
+            <a href="{{ $book.RelPermalink }}" class="cover-frame"><img src="{{ .RelPermalink }}" alt="{{ $book.Title }} cover"></a>
           {{ else }}
             <a href="{{ .RelPermalink }}" class="cover-jacket-mock">
               <span class="mock-press">Berkshire Skies Press</span>
               <span class="mock-title">{{ .Title }}</span>
-              <span class="mock-author">Bob Donahue</span>
+              <span class="mock-author">{{ .Params.author }}</span>
             </a>
           {{ end }}
         </div>
@@ -23,7 +23,7 @@
           {{ with .Params.status }}<span class="status-pill">{{ . }}</span>{{ end }}
           <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
           {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
-          <p class="summary">{{ .Summary }}</p>
+          <div class="summary">{{ .Summary }}</div>
           <div class="action-row">
             <a class="btn-primary" href="{{ .RelPermalink }}">Explore Title</a>
           </div>

@@ -1,0 +1,25 @@
+{{- $isBook := and .IsPage (eq .Section "books") -}}
+{{- $desc := .Description | default site.Params.description -}}
+{{- $cover := "" -}}
+{{- if $isBook -}}
+  {{- with .Params.cover -}}
+    {{- with $.Resources.GetMatch . -}}{{- $cover = .Permalink -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="{{ cond $isBook "book" "website" }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $cover | default (site.Params.defaultImage | absURL) }}">
+{{- if $isBook }}
+  {{- range .Params.formats }}{{ with .isbn }}
+  <meta property="book:isbn" content="{{ . }}">
+  {{- end }}{{ end }}
+  {{- with .Params.publication_date }}
+  <meta property="book:release_date" content="{{ . }}">
+  {{- end }}
+  {{ partial "book-jsonld.html" (dict "page" . "cover" $cover "description" $desc) }}
+{{- end }}

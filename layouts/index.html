@@ -17,7 +17,7 @@
       <span class="rule-fill"></span>
     </div>
 
-    {{ range $idx, $book := where .Site.RegularPages "Section" "books" }}
+    {{ range $book := where .Site.RegularPages "Section" "books" }}
       <article class="monograph-entry">
         <div class="monograph-plate">
           {{ with $book.Resources.GetMatch $book.Params.cover }}
@@ -28,10 +28,10 @@
             <a href="{{ $book.RelPermalink }}" class="cloth-board">
               <div class="board-spine"></div>
               <div class="tipped-label">
-                <span class="label-cat">BSP · 0{{ add $idx 1 }}</span>
+                {{ with partial "catalog-number.html" $book }}<span class="label-cat">{{ . }}</span>{{ end }}
                 <span class="label-title">{{ $book.Title }}</span>
                 <span class="label-rule"></span>
-                <span class="label-author">Bob Donahue</span>
+                <span class="label-author">{{ $book.Params.author }}</span>
               </div>
             </a>
           {{ end }}
@@ -39,15 +39,14 @@
 
         <div class="monograph-details">
           <div class="monograph-top-meta">
-            <span class="mono-tag">CAT. NO. BSP-00{{ add $idx 1 }}</span>
+            {{ with partial "catalog-number.html" $book }}<span class="mono-tag">CAT. NO. {{ . }}</span>{{ end }}
             {{ with $book.Params.status }}<span class="status-dot">{{ . }}</span>{{ end }}
           </div>
           <h2><a href="{{ $book.RelPermalink }}">{{ $book.Title }}</a></h2>
           {{ with $book.Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
-          <p class="summary">{{ $book.Summary }}</p>
+          <div class="summary">{{ $book.Summary }}</div>
           <div class="monograph-links">
             <a class="link-editorial" href="{{ $book.RelPermalink }}">Read Prospectus &amp; Specs &rarr;</a>
-            <a class="link-subtle" href="/contact/">Advance Review / Club Inquiry</a>
           </div>
         </div>
       </article>
