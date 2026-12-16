@@ -417,3 +417,57 @@ a.cloth-board:hover {
   }
   .cloth-board, .plate-image { max-width: 205px; }
 }
+
+/* Contents list (layouts/partials/book-chapters.html) */
+.chapters-section {
+  border-top: 1px solid var(--rule);
+  padding-top: 2rem;
+  margin-top: 1rem;
+}
+
+.chapter-list {
+  list-style: none;
+  counter-reset: chapter;
+  margin: 0;
+  padding: 0;
+  max-width: 64ch;
+}
+
+.chapter {
+  counter-increment: chapter;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chapter::before {
+  content: counter(chapter, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--brass);
+  padding-top: 0.3rem;
+}
+
+.chapter-title {
+  grid-column: 2;
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.chapter-summary {
+  grid-column: 2;
+  display: block;
+  margin-top: 0.25rem;
+  padding-left: 1.25rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}

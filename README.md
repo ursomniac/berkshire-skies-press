@@ -21,5 +21,7 @@ Put `cover.jpg`, `press-kit.pdf` and `sample-chapter.pdf` in that folder when re
 | `formats[].isbn` | Shown and added to metadata when filled in |
 | `formats[].schema_format` | schema.org book format (`Paperback`, `EBook`) |
 | `formats[].retailers` | Buy buttons; none shown while empty |
+| `chapters` | Contents list: `title` and `summary` per chapter, numbered automatically; nothing shown while empty |
 
 Metadata templates: `layouts/partials/head-meta.html` and `book-jsonld.html`.
+Contents list: `layouts/partials/book-chapters.html`. Keep the book's body text to prose; chapters go in front matter.

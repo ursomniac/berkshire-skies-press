@@ -25,6 +25,10 @@ formats:
     isbn: ""
     retailers: []
 
+chapters:              # contents list; one entry per chapter, numbered automatically
+  - title: "Chapter title"
+    summary: "One short descriptive phrase."
+
 extras:
   - label: "Media & Press Kit (PDF)"
     file: "press-kit.pdf"

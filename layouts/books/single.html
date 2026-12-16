@@ -51,6 +51,8 @@
       {{ .Content }}
     </div>
 
+    {{ partial "book-chapters.html" . }}
+
     {{ with .Params.extras }}
       <section class="extras-section">
         <div class="catalog-header">

@@ -1,0 +1,17 @@
+{{- /* Contents list. Reads .Params.chapters: a list of { title, summary }. Renders nothing if the book has none. */ -}}
+{{ with .Params.chapters }}
+  <section class="chapters-section">
+    <div class="catalog-header">
+      <span class="mono-tag">CONTENTS</span>
+      <span class="rule-fill"></span>
+    </div>
+    <ol class="chapter-list">
+      {{ range . }}
+        <li class="chapter">
+          <span class="chapter-title">{{ .title }}</span>
+          {{ with .summary }}<span class="chapter-summary">{{ . }}</span>{{ end }}
+        </li>
+      {{ end }}
+    </ol>
+  </section>
+{{ end }}
