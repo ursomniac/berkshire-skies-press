@@ -10,6 +10,7 @@ pages: 0
 pages_final: false     # true once the page count is exact
 cover: "cover.jpg"
 running: ""      # year-sequence; shown as BSP-27-001
+sample_chapter: ""     # e.g. "sample-chapter.pdf" in this folder; adds a link on the home page card
 
 formats:
   - type: "Paperback"

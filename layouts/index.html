@@ -47,6 +47,11 @@
           <div class="summary">{{ $book.Summary }}</div>
           <div class="monograph-links">
             <a class="link-editorial" href="{{ $book.RelPermalink }}">Read Prospectus &amp; Specs &rarr;</a>
+            {{ with $book.Params.sample_chapter }}
+              {{ with $book.Resources.GetMatch . }}
+                <a class="link-editorial" href="{{ .RelPermalink }}">Read a Sample Chapter (PDF) &darr;</a>
+              {{ end }}
+            {{ end }}
           </div>
         </div>
       </article>

@@ -9,6 +9,7 @@ pages: 330
 pages_final: false     # true once the page count is exact
 cover: "cover.jpg"
 running: "27-001"      # year-sequence; shown as BSP-27-001
+sample_chapter: "Measuring-Astronomical-Distances-Sample-Chapter-1.pdf"  # file in this folder; adds a link on the home page card
 
 formats:
   - type: "Paperback"

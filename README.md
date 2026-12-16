@@ -21,6 +21,7 @@ Put `cover.jpg`, `press-kit.pdf` and `sample-chapter.pdf` in that folder when re
 | `formats[].isbn` | Shown and added to metadata when filled in |
 | `formats[].schema_format` | schema.org book format (`Paperback`, `EBook`) |
 | `formats[].retailers` | Buy buttons; none shown while empty |
+| `sample_chapter` | File name of the sample chapter PDF in the book's folder; adds a link on the home page card. No link while empty or if the file is missing |
 | `chapters` | Contents list: `title` and `summary` per chapter, numbered automatically; nothing shown while empty |
 
 Metadata templates: `layouts/partials/head-meta.html` and `book-jsonld.html`.
